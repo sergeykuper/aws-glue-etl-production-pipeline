@@ -120,18 +120,18 @@ For large datasets in-memory intermediate steps could be consideration for speed
 
 We'll upload our etl_scripts\etl_data_preprocessing_script.py via script editor.
 
-![alt 'creating data etl'](img\P010_creating_data_etl.JPG)
+![alt 'creating data etl'](img/P010_creating_data_etl.JPG)
 
-![alt 'creating data etl'](img\P011_creating_data_etl.JPG)
+![alt 'creating data etl'](img/P011_creating_data_etl.JPG)
 
 The only change to default values is reduction of number of workers to 2, our data is small, default 10 is overkill.
 
-![alt 'creating data etl'](img\P012_creating_data_etl.JPG)
+![alt 'creating data etl'](img/P012_creating_data_etl.JPG)
 
 Since we parametarized our variables under Advanced we add our parameters, with values, that can be updated if needed.
 And tags for better tracking
 
-![alt text](img\P013_creating_data_etl.JPG)
+![alt text](img/P013_creating_data_etl.JPG)
 
 
 #### Merging ETL
@@ -154,7 +154,7 @@ Job creation follows the same process as previous ETL jobs - upload script via S
 
 Merging etl parameters and tags:
 
-![alt text](img\P014_creating_merging_etl.JPG)
+![alt text](img/P014_creating_merging_etl.JPG)
 
 ## Create AWS Glue Workflow  
 
@@ -164,35 +164,35 @@ Start → Crawlers → trigger_after_crawlers → ETLs → trigger_after_etls �
 
 In this step we'll bring everything together and build end-to-end workflow
 
-![alt text](img\P015_workflow.JPG)
+![alt text](img/P015_workflow.JPG)
 
 For this repo I'll use on-demand option, as an alternative I could use scheduled to specific time and reoccurancy or as Event such as S3 PUT event (most used in my actual practice) 
 
-![alt text](img\P016_workflow_add_trigger.JPG)
+![alt text](img/P016_workflow_add_trigger.JPG)
 
 We'll two triggers, that will watch crawlers and etls until they job complete to proceed to next node.
 
-![alt text](img\P017_workflow_add_after_crawler_trigger.JPG)
+![alt text](img/P017_workflow_add_after_crawler_trigger.JPG)
 
 
 #### Final workflow
 
-![alt text](img\P018_workflow_final.JPG)
+![alt text](img/P018_workflow_final.JPG)
 
 
 Next step we test-run our workflow and inspect results.
 
 All etl jobs accomplished succesfully:
 
-![alt text](img\P019_results.JPG)
+![alt text](img/P019_results.JPG)
 
 Review our data transformed, cleaned and merged with AWS Athena.
 
-![alt text](img\P020_results.JPG)
+![alt text](img/P020_results.JPG)
 
 And on S3 bucket:
 
-![alt text](img\P021_results.JPG)
+![alt text](img/P021_results.JPG)
 
 
 ## Optionial next step - CDK script
